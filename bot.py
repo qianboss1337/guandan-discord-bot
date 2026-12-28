@@ -26,6 +26,6 @@ async def on_message(msg):
                 ans=json.loads(r.read())["choices"][0]["message"]["content"]
         except Exception as e:
             ans=f"AI出错：{e}"
-    await msg.reply(ans[:1900])
-  await bot.process_commands(msg)
+        await msg.reply(ans[:1900])
+    await bot.process_commands(msg)
 bot.run(TOKEN)
