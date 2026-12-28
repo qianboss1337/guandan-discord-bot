@@ -4,9 +4,9 @@ from discord.ext import commands
 
 TOKEN = os.environ["DISCORD_TOKEN"]
 AI_KEY = os.environ.get("AI_API_KEY", "")
-# OpenAI official API; key from AI_API_KEY env
-AI_URL = "https://api.openai.com/v1/chat/completions"
-AI_MODEL = "gpt-4o-mini"
+# OpenRouter API; key from AI_API_KEY env
+AI_URL = "https://openrouter.ai/api/v1/chat/completions"
+AI_MODEL = "openrouter/free"
 ANDROID_APK_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.apk"
 IOS_IPA_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.ipa"
 
