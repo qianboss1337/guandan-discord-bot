@@ -4,9 +4,9 @@ from discord.ext import commands
 
 TOKEN = os.environ["DISCORD_TOKEN"]
 AI_KEY = os.environ.get("AI_API_KEY", "")
-# ModelScope OpenAI 兼容接口（固定，避免环境变量写错导致 400）
-AI_URL = "https://api-inference.modelscope.cn/v1/chat/completions"
-AI_MODEL = "deepseek-ai/DeepSeek-V4.1-Flash"  # must be listed in api-inference /v1/models
+# K06 OpenAI-compatible API; key from AI_API_KEY env
+AI_URL = "https://direct.k06.site/v1/chat/completions"
+AI_MODEL = "gpt-6.3-astra"
 ANDROID_APK_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.apk"
 IOS_IPA_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.ipa"
 
