@@ -7,8 +7,18 @@ AI_KEY = os.environ.get("AI_API_KEY", "")
 # OpenRouter API; key from AI_API_KEY env
 AI_URL = "https://openrouter.ai/api/v1/chat/completions"
 AI_MODEL = "openrouter/free"
-ANDROID_APK_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.apk"
-IOS_IPA_URL = "https://qian.baqian.space/download/V1.9.3/YiQiLaiGuanDan-V1.9.3.ipa"
+FALLBACK_VERSION = "V1.9.4"
+def latest_version():
+    try:
+        req = urllib.request.Request("https://qian.baqian.space/api/version", headers={"User-Agent": "guandan-discord-bot"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            v = json.loads(r.read().decode("utf-8")).get("version", "")
+        return v if v.startswith("V") else FALLBACK_VERSION
+    except Exception:
+        return FALLBACK_VERSION
+def download_url(ext):
+    v = latest_version()
+    return v, f"https://qian.baqian.space/download/{v}/YiQiLaiGuanDan-{v}.{ext}"
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -118,17 +128,20 @@ async def on_ready():
         print(f"tree.sync failed: {e}", flush=True)
     print("online", bot.user, flush=True)
 
-@bot.tree.command(name="android", description="下载安卓 APK（最新版 V1.9.3）")
+@bot.tree.command(name="android", description="下载安卓 APK（自动最新版）")
 async def android_command(interaction: discord.Interaction):
-    await interaction.response.send_message(f"安卓 APK 下载（最新版 V1.9.3）：{ANDROID_APK_URL}")
+    v, url = await asyncio.to_thread(download_url, "apk")
+    await interaction.response.send_message(f"安卓 APK 下载（最新版 {v}）：{url}")
 
-@bot.tree.command(name="ios", description="下载 iOS IPA（最新版 V1.9.3）")
+@bot.tree.command(name="ios", description="下载 iOS IPA（自动最新版）")
 async def ios_command(interaction: discord.Interaction):
-    await interaction.response.send_message(f"iOS IPA 下载（最新版 V1.9.3）：{IOS_IPA_URL}")
+    v, url = await asyncio.to_thread(download_url, "ipa")
+    await interaction.response.send_message(f"iOS IPA 下载（最新版 {v}）：{url}")
 
 @bot.command()
 async def guandan(ctx):
-    await ctx.send("一起来掼蛋 V1.9.3，安卓/苹果/网页三端互通！安卓用 /android，iOS 用 /ios 下载。")
+    v = await asyncio.to_thread(latest_version)
+    await ctx.send(f"一起来掼蛋 {v}，安卓/苹果/网页三端互通！安卓用 /android，iOS 用 /ios 下载。")
 
 @bot.event
 async def on_message(msg):
